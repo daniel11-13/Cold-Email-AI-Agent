@@ -1,0 +1,373 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+#app{background:#060C10;color:#fff;font-family:'Outfit',sans-serif;min-height:900px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;position:relative}
+.amb{position:absolute;inset:0;pointer-events:none;z-index:0}
+.a1{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(30,180,100,0.08) 0%,transparent 70%);top:-100px;right:-80px}
+.a2{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(30,120,255,0.06) 0%,transparent 70%);bottom:-80px;left:-60px}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.01) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.01) 1px,transparent 1px);background-size:44px 44px}
+
+/* TOPBAR */
+.topbar{position:relative;z-index:10;background:rgba(6,12,16,0.95);border-bottom:1px solid rgba(255,255,255,0.06);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px)}
+.tb-brand{display:flex;align-items:center;gap:11px}
+.tb-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#1EC878,#0A9050);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 20px rgba(30,200,120,0.3)}
+.tb-n{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+.tb-n span{background:linear-gradient(90deg,#1EC878,#60CFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tb-d{font-size:10px;color:rgba(255,255,255,0.27);margin-top:1px}
+.tb-stats{display:flex;gap:8px}
+.ts{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:9px;padding:6px 14px;text-align:center}
+.ts-v{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#1EC878}
+.ts-l{font-size:9px;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.07em;margin-top:1px}
+.tb-right{display:flex;gap:8px;align-items:center}
+.ai-tag{background:rgba(30,200,120,0.1);border:1px solid rgba(30,200,120,0.25);color:#1EC878;padding:5px 12px;border-radius:20px;font-size:10.5px;font-weight:600}
+.live{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#1EC878;font-weight:600;background:rgba(30,200,120,0.07);border:1px solid rgba(30,200,120,0.18);padding:5px 12px;border-radius:20px}
+.ld{width:6px;height:6px;background:#1EC878;border-radius:50%;box-shadow:0 0 6px #1EC878;animation:lp 2s infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:300px 1fr;min-height:0;position:relative;z-index:2}
+
+/* LEFT */
+.left{display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,0.05);overflow-y:auto;background:rgba(255,255,255,0.01)}
+.left::-webkit-scrollbar{width:2px}
+.left::-webkit-scrollbar-thumb{background:rgba(30,200,120,0.3);border-radius:2px}
+.sec{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.sec-lbl{font-size:9.5px;font-weight:700;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:9px}
+
+.inp{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:9px;padding:9px 12px;color:#fff;font-size:12.5px;font-family:'Outfit',sans-serif;outline:none;transition:border-color 0.2s}
+.inp:focus{border-color:rgba(30,200,120,0.4)}
+.inp::placeholder{color:rgba(255,255,255,0.18)}
+.inp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* PROSPECT LIST */
+.prospect-list{display:flex;flex-direction:column;gap:6px}
+.prospect{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:9px;padding:9px 11px;cursor:pointer;transition:all 0.2s}
+.prospect:hover{background:rgba(255,255,255,0.05)}
+.prospect.sel{background:rgba(30,200,120,0.07);border-color:rgba(30,200,120,0.25)}
+.p-avatar{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,rgba(30,200,120,0.2),rgba(10,120,80,0.15));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1EC878;flex-shrink:0}
+.p-info{flex:1;min-width:0}
+.p-name{font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-role{font-size:10px;color:rgba(255,255,255,0.3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-check{width:15px;height:15px;border-radius:4px;border:1.5px solid rgba(255,255,255,0.12);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;transition:all 0.2s}
+.prospect.sel .p-check{background:rgba(30,200,120,0.25);border-color:rgba(30,200,120,0.5);color:#1EC878}
+
+/* VARIANT TOGGLE */
+.variant-row{display:flex;gap:6px}
+.var-btn{flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:7px;font-size:11px;color:rgba(255,255,255,0.4);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;font-weight:500;text-align:center}
+.var-btn:hover{color:#fff;border-color:rgba(255,255,255,0.2)}
+.var-btn.on{background:rgba(30,200,120,0.12);border-color:rgba(30,200,120,0.35);color:#1EC878}
+
+/* GENERATE BTN */
+.gen-btn{width:100%;background:linear-gradient(135deg,#0E9060,#067040);border:none;color:#fff;padding:12px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;box-shadow:0 4px 18px rgba(14,144,96,0.3);position:relative;overflow:hidden}
+.gen-btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);animation:sh 2.5s infinite}
+@keyframes sh{0%{left:-100%}100%{left:200%}}
+.gen-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(14,144,96,0.4)}
+.gen-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+
+/* RIGHT */
+.right{overflow-y:auto;padding:20px 24px}
+.right::-webkit-scrollbar{width:3px}
+.right::-webkit-scrollbar-thumb{background:rgba(30,200,120,0.2);border-radius:2px}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 30px}
+.e-glow{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,rgba(30,200,120,0.15),rgba(10,100,60,0.08));border:1px solid rgba(30,200,120,0.2);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 18px;box-shadow:0 0 40px rgba(30,200,120,0.1)}
+.e-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:rgba(255,255,255,0.7);margin-bottom:8px}
+.e-sub{font-size:12.5px;color:rgba(255,255,255,0.28);line-height:1.7;max-width:340px;margin:0 auto 18px}
+.e-feats{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.ef{background:rgba(30,200,120,0.07);border:1px solid rgba(30,200,120,0.15);border-radius:20px;padding:5px 12px;font-size:10.5px;color:rgba(30,200,120,0.8);font-weight:500}
+
+/* EMAIL CARDS */
+.emails-grid{display:flex;flex-direction:column;gap:14px}
+.email-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden;animation:fu 0.4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* EMAIL CLIENT LOOK */
+.ec-header{background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.05);padding:12px 16px}
+.ec-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.ec-prospect{display:flex;align-items:center;gap:8px}
+.ec-avatar{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,rgba(30,200,120,0.2),rgba(10,100,60,0.15));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#1EC878;flex-shrink:0}
+.ec-to{font-size:11px;color:rgba(255,255,255,0.35)}
+.ec-to strong{color:rgba(255,255,255,0.7);font-size:12px}
+.ec-actions{display:flex;gap:5px}
+.ec-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.35);padding:4px 9px;border-radius:6px;font-size:10px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.ec-btn:hover{color:#fff;border-color:rgba(255,255,255,0.2)}
+.ec-btn.copied{background:rgba(30,200,120,0.15);border-color:rgba(30,200,120,0.3);color:#1EC878}
+.ec-subject-row{display:flex;align-items:center;gap:8px}
+.ec-subject-lbl{font-size:10px;color:rgba(255,255,255,0.25);min-width:50px}
+.ec-subject{font-size:12.5px;font-weight:700;color:rgba(255,255,255,0.85);flex:1}
+.var-tag{font-size:9px;padding:2px 7px;border-radius:8px;font-weight:600;margin-left:6px}
+.vt-a{background:rgba(30,200,120,0.15);color:#1EC878}
+.vt-b{background:rgba(30,130,255,0.15);color:#60CFFF}
+.vt-c{background:rgba(255,160,30,0.15);color:#FFB347}
+
+.ec-body{padding:14px 16px}
+.ec-text{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.8;white-space:pre-wrap}
+
+.ec-footer{padding:10px 16px;border-top:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.score-wrap{flex:1}
+.sw-top{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.28);margin-bottom:4px}
+.sw-top strong{color:#1EC878}
+.sw-track{background:rgba(255,255,255,0.06);border-radius:4px;height:4px;overflow:hidden}
+.sw-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#1EC878,#60CFFF);transition:width 1s ease}
+.send-btn{background:linear-gradient(135deg,#0E9060,#067040);border:none;color:#fff;padding:7px 14px;border-radius:8px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;box-shadow:0 2px 10px rgba(14,144,96,0.25);flex-shrink:0}
+.send-btn:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* SUMMARY */
+.summary-strip{background:rgba(30,200,120,0.05);border:1px solid rgba(30,200,120,0.15);border-radius:12px;padding:12px 16px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ss-txt{font-size:12px;color:rgba(255,255,255,0.5)}
+.ss-txt strong{color:#1EC878}
+.ss-btn{background:linear-gradient(135deg,#0E9060,#067040);border:none;color:#fff;padding:7px 16px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:opacity 0.2s;flex-shrink:0}
+.ss-btn:hover{opacity:0.85}
+
+.tdots{display:inline-flex;gap:4px;align-items:center}
+.tdots span{width:6px;height:6px;background:#1EC878;border-radius:50%;animation:td 1.2s infinite;opacity:0.5}
+.tdots span:nth-child(2){animation-delay:0.2s}
+.tdots span:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:0.5}30%{transform:translateY(-6px);opacity:1}}
+</style>
+
+<div id="app">
+  <div class="amb"><div class="a1"></div><div class="a2"></div><div class="grid-bg"></div></div>
+
+  <div class="topbar">
+    <div class="tb-brand">
+      <div class="tb-logo">📧</div>
+      <div>
+        <div class="tb-n"><span>OutreachAI</span></div>
+        <div class="tb-d">Cold email personalization at scale · B2B sales automation</div>
+      </div>
+    </div>
+    <div class="tb-stats">
+      <div class="ts"><div class="ts-v" id="genCount">0</div><div class="ts-l">Generated</div></div>
+      <div class="ts"><div class="ts-v" id="openRate">—</div><div class="ts-l">Est. Open Rate</div></div>
+      <div class="ts"><div class="ts-v" id="replyRate">—</div><div class="ts-l">Est. Reply Rate</div></div>
+    </div>
+    <div class="tb-right">
+      <div class="ai-tag">Claude API</div>
+      <div class="live"><div class="ld"></div>Agent Ready</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="left">
+      <div class="sec">
+        <div class="sec-lbl">🏢 Your Company</div>
+        <div class="inp-grid">
+          <input class="inp" id="myCompany" placeholder="Cadena AI" value="Cadena AI">
+          <input class="inp" id="myService" placeholder="AI Automation" value="AI Automation">
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-lbl">🎯 Value Proposition</div>
+        <input class="inp" id="valueProp" placeholder="We save teams 10+ hours/week with AI workflows" value="We save teams 10+ hours/week with custom AI workflows" style="width:100%">
+      </div>
+
+      <div class="sec">
+        <div class="sec-lbl">👥 Prospect List</div>
+        <div class="prospect-list" id="prospectList"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-lbl">🧪 A/B Test Variants</div>
+        <div class="variant-row" id="variantRow">
+          <div class="var-btn on" onclick="selVar(this,'A')">A — Problem</div>
+          <div class="var-btn" onclick="selVar(this,'B')">B — Insight</div>
+          <div class="var-btn" onclick="selVar(this,'C')">C — Social</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <button class="gen-btn" id="genBtn" onclick="generate()">📧 Generate Personalized Emails</button>
+      </div>
+    </div>
+
+    <div class="right" id="right">
+      <div class="empty" id="emptyState">
+        <div class="e-glow">📧</div>
+        <div class="e-title">Cold outreach, supercharged</div>
+        <div class="e-sub">Select prospects, choose your A/B variant and generate hyper-personalized cold emails in seconds.</div>
+        <div class="e-feats">
+          <span class="ef">🎯 Hyper-personalized</span>
+          <span class="ef">🧪 A/B Testing</span>
+          <span class="ef">📊 Open Rate Prediction</span>
+          <span class="ef">⚡ Bulk Generation</span>
+          <span class="ef">📋 One-click Copy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const prospects=[
+  {id:1,name:'Sarah Chen',role:'Head of Ops · TechFlow Inc',company:'TechFlow Inc',industry:'SaaS',pain:'Manual reporting taking 15h/week',sel:true},
+  {id:2,name:'Marcus Rivera',role:'CEO · BuildRight Co',company:'BuildRight Co',industry:'Construction',pain:'Lead follow-up is inconsistent',sel:true},
+  {id:3,name:'Priya Nair',role:'VP Sales · GrowthLabs',company:'GrowthLabs',industry:'Marketing',pain:'Sales team overwhelmed with admin',sel:false},
+  {id:4,name:'James O\'Brien',role:'CTO · DataStack',company:'DataStack',industry:'Analytics',pain:'Dev team doing too many manual deploys',sel:true},
+  {id:5,name:'Lena Müller',role:'Dir. Operations · EuroShip',company:'EuroShip',industry:'Logistics',pain:'Document processing is fully manual',sel:false},
+];
+
+let activeVariant='A';
+let emailCount=0;
+
+function renderProspects(){
+  const el=document.getElementById('prospectList');
+  el.innerHTML=prospects.map(p=>`
+    <div class="prospect ${p.sel?'sel':''}" onclick="toggleProspect(${p.id})">
+      <div class="p-avatar">${p.name.split(' ').map(n=>n[0]).join('')}</div>
+      <div class="p-info">
+        <div class="p-name">${p.name}</div>
+        <div class="p-role">${p.role}</div>
+      </div>
+      <div class="p-check">${p.sel?'✓':''}</div>
+    </div>`).join('');
+}
+
+function toggleProspect(id){
+  const p=prospects.find(x=>x.id===id);
+  p.sel=!p.sel;
+  renderProspects();
+}
+
+function selVar(el,v){
+  document.querySelectorAll('.var-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  activeVariant=v;
+}
+
+const subjects={
+  A:p=>`Quick question about ${p.company}'s ops`,
+  B:p=>`The hidden cost of manual workflows at ${p.company}`,
+  C:p=>`How ${p.industry} teams are saving 10h/week with AI`,
+};
+
+const bodies={
+  A:(p,co,svc,vp)=>`Hi ${p.name.split(' ')[0]},
+
+I'll keep this short — I noticed ${p.company} is growing fast, and at that stage, manual operations become the #1 bottleneck.
+
+Specifically, ${p.pain.toLowerCase()}.
+
+At ${co}, we've helped teams like yours ${vp.toLowerCase()}. No complex setup, no expensive dev work — just working automation in days.
+
+Would a 15-minute call this week make sense? I can show you exactly how we'd apply this to ${p.company}.
+
+Best,
+Daniel Cadena
+${co} · AI Automation`,
+
+  B:(p,co,svc,vp)=>`Hi ${p.name.split(' ')[0]},
+
+Here's a number most ${p.industry} leaders don't think about: the average operations team spends 23% of their time on tasks that could be automated today.
+
+At ${p.company}, that likely means ${p.pain.toLowerCase()}.
+
+We built ${co} specifically to solve this — ${vp.toLowerCase()}.
+
+I'd love to show you a 5-minute demo tailored to ${p.industry}. Worth a look?
+
+Daniel Cadena
+${co}`,
+
+  C:(p,co,svc,vp)=>`Hi ${p.name.split(' ')[0]},
+
+Three ${p.industry} companies we worked with last quarter all had the same problem: ${p.pain.toLowerCase()}.
+
+After implementing our ${svc} solution: average time savings of 11 hours/week, zero manual errors, and their teams actually enjoy their work again.
+
+Given what I know about ${p.company}'s growth trajectory, I think we could replicate those results — probably faster.
+
+Open to a quick 15-min call to explore?
+
+Daniel Cadena
+${co} · ${svc}`,
+};
+
+const scores={A:{open:42,reply:18},B:{open:38,reply:22},C:{open:45,reply:16}};
+
+async function generate(){
+  const selected=prospects.filter(p=>p.sel);
+  if(!selected.length)return;
+  const co=document.getElementById('myCompany').value||'Cadena AI';
+  const svc=document.getElementById('myService').value||'AI Automation';
+  const vp=document.getElementById('valueProp').value||'save teams 10+ hours/week';
+
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true;btn.textContent='Generating...';
+  document.getElementById('emptyState').style.display='none';
+
+  const right=document.getElementById('right');
+  right.innerHTML=`<div style="text-align:center;padding:60px 20px;color:rgba(255,255,255,0.3)"><div class="tdots"><span></span><span></span><span></span></div><div style="margin-top:12px;font-size:13px">Personalizing ${selected.length} email${selected.length>1?'s':''}...</div></div>`;
+
+  await new Promise(r=>setTimeout(r,1300));
+
+  const s=scores[activeVariant];
+  document.getElementById('openRate').textContent=s.open+'%';
+  document.getElementById('replyRate').textContent=s.reply+'%';
+  emailCount+=selected.length;
+  document.getElementById('genCount').textContent=emailCount;
+
+  const vtagMap={A:'vt-a',B:'vt-b',C:'vt-c'};
+  const vScores={A:[82,88,79,85,91],B:[78,84,90,76,83],C:[85,91,80,88,77]};
+
+  let html='<div class="emails-grid">';
+  selected.forEach((p,i)=>{
+    const subj=subjects[activeVariant](p);
+    const body=bodies[activeVariant](p,co,svc,vp);
+    const score=vScores[activeVariant][i%5];
+    const initials=p.name.split(' ').map(n=>n[0]).join('');
+    const esc=body.replace(/'/g,"\\'").replace(/\n/g,'\\n');
+    html+=`
+    <div class="email-card">
+      <div class="ec-header">
+        <div class="ec-top">
+          <div class="ec-prospect">
+            <div class="ec-avatar">${initials}</div>
+            <div>
+              <div class="ec-to">To: <strong>${p.name}</strong> &lt;${p.name.toLowerCase().replace(' ','.')+'@'+p.company.toLowerCase().replace(' ','')}.com&gt;</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.25);margin-top:1px">${p.role}</div>
+            </div>
+          </div>
+          <div class="ec-actions">
+            <button class="ec-btn" onclick="copyEmail(this,'${esc}')">📋 Copy</button>
+            <button class="ec-btn" onclick="sendPrompt('Genera una secuencia de seguimiento de 3 emails para ${p.name} de ${p.company}')">🔁 Follow-up</button>
+          </div>
+        </div>
+        <div class="ec-subject-row">
+          <span class="ec-subject-lbl">Subject:</span>
+          <span class="ec-subject">${subj}</span>
+          <span class="var-tag ${vtagMap[activeVariant]}">Variant ${activeVariant}</span>
+        </div>
+      </div>
+      <div class="ec-body"><div class="ec-text">${body.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div></div>
+      <div class="ec-footer">
+        <div class="score-wrap">
+          <div class="sw-top"><span>Predicted open rate</span><strong>${score}%</strong></div>
+          <div class="sw-track"><div class="sw-fill" style="width:${score}%"></div></div>
+        </div>
+        <button class="send-btn" onclick="sendPrompt('Cómo integro OutreachAI con Gmail y HubSpot para enviar estos emails automáticamente?')">🚀 Send via Gmail</button>
+      </div>
+    </div>`;
+  });
+  html+=`</div>
+  <div class="summary-strip">
+    <div class="ss-txt">📧 <strong>${selected.length} emails</strong> ready · Variant <strong>${activeVariant}</strong> · Est. open rate <strong>${s.open}%</strong> · Est. replies <strong>${Math.round(selected.length*s.reply/100)}</strong></div>
+    <button class="ss-btn" onclick="sendPrompt('Cómo conecto OutreachAI con n8n para enviar estos emails en masa automáticamente?')">⚡ Automate with n8n ↗</button>
+  </div>`;
+  right.innerHTML=html;
+  btn.disabled=false;btn.textContent='📧 Generate Personalized Emails';
+}
+
+function copyEmail(btn,text){
+  const decoded=text.replace(/\\n/g,'\n');
+  navigator.clipboard.writeText(decoded).then(()=>{
+    btn.textContent='✅ Copied';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},2000);
+  });
+}
+
+renderProspects();
+</script>
